@@ -164,7 +164,7 @@ class ThemeManager {
   }
 
   init() {
-    const savedTheme = localStorage.getItem("aether_theme") || "neon";
+    const savedTheme = localStorage.getItem("aether_theme") || "light";
     this.setTheme(savedTheme);
     this.themeSelect.value = savedTheme;
 
@@ -933,6 +933,35 @@ class WorldClockManager {
   }
 }
 
+// --- TAB MANAGER ---
+class TabManager {
+  constructor() {
+    this.tabButtons = document.querySelectorAll('.tab-btn');
+    this.tabPanes = document.querySelectorAll('.tab-pane');
+  }
+
+  init() {
+    this.tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-tab-target');
+        
+        // Remove active class from all buttons and panes
+        this.tabButtons.forEach(b => b.classList.remove('active'));
+        this.tabPanes.forEach(p => p.classList.remove('active'));
+        
+        // Add active class to clicked button and target pane
+        btn.classList.add('active');
+        document.getElementById(targetId).classList.add('active');
+        
+        // Play sound if available
+        if (typeof sounds !== 'undefined' && sounds.playTick) {
+          sounds.playTick();
+        }
+      });
+    });
+  }
+}
+
 // --- INITIALIZE APPLICATION ---
 document.addEventListener("DOMContentLoaded", () => {
   // Setup audio permissions activation
@@ -964,6 +993,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const stopwatchMgr = new StopwatchManager();
   const timerMgr = new TimerManager();
   const worldClockMgr = new WorldClockManager();
+  const tabMgr = new TabManager();
 
   // Load instances
   themeMgr.init();
@@ -972,4 +1002,5 @@ document.addEventListener("DOMContentLoaded", () => {
   stopwatchMgr.init();
   timerMgr.init();
   worldClockMgr.init();
+  tabMgr.init();
 });

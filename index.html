@@ -7,7 +7,7 @@
   <meta name="description" content="A feature-rich, customizable digital watch with multiple alarms, stopwatch lap tracking, preset timers, and global world clocks.">
   <link rel="stylesheet" href="style.css">
 </head>
-<body data-theme="neon">
+<body data-theme="light">
   <!-- Ambient background glow blobs -->
   <div class="ambient-glow-1"></div>
   <div class="ambient-glow-2"></div>
@@ -28,11 +28,8 @@
         <div class="theme-selector">
           <div class="select-wrapper">
             <select id="themeSelect" class="theme-select">
-              <option value="neon">Cyberpunk Neon</option>
-              <option value="aurora">Aurora Glass</option>
-              <option value="sunset">Sunset Glow</option>
-              <option value="nebula">Nebula Purple</option>
-              <option value="light">Minimal Light</option>
+              <option value="light">Light Mode</option>
+              <option value="dark">Dark Mode</option>
             </select>
             <!-- Dropdown arrow SVG -->
             <svg class="select-icon" viewBox="0 0 24 24">
@@ -57,13 +54,20 @@
       </div>
     </header>
 
-    <!-- Main Dashboard Grid Layout -->
-    <main class="dashboard-grid">
+    <!-- Tab Navigation -->
+    <nav class="tab-navigation">
+      <button class="tab-btn active" data-tab-target="mainClockWidget">Clock</button>
+      <button class="tab-btn" data-tab-target="alarmsWidget">Alarms</button>
+      <button class="tab-btn" data-tab-target="stopwatchWidget">Stopwatch</button>
+      <button class="tab-btn" data-tab-target="timerWidget">Timer</button>
+      <button class="tab-btn" data-tab-target="worldClockWidget">World Clock</button>
+    </nav>
+
+    <!-- Main Dashboard Layout -->
+    <main class="tab-container">
       
-      <!-- LEFT COLUMN -->
-      <div class="center-column" style="grid-column: span 1; display: flex; flex-direction: column; gap: 1.5rem;">
-        <!-- Alarms Widget -->
-        <section class="widget" id="alarmsWidget">
+      <!-- Alarms Widget -->
+      <section class="widget tab-pane" id="alarmsWidget">
           <div class="widget-title">
             <h2>
               <svg viewBox="0 0 24 24">
@@ -128,9 +132,9 @@
           </div>
         </section>
 
-        <!-- World Clock Widget -->
-        <section class="widget" id="worldClockWidget">
-          <div class="widget-title">
+      <!-- World Clock Widget -->
+      <section class="widget tab-pane" id="worldClockWidget">
+        <div class="widget-title">
             <h2>
               <svg viewBox="0 0 24 24">
                 <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
@@ -166,11 +170,8 @@
             </form>
           </div>
         </section>
-      </div>
-
       <!-- CENTER COLUMN: MAIN CLOCK -->
-      <div class="center-column">
-        <section class="widget main-clock-widget" id="mainClockWidget">
+      <section class="widget main-clock-widget tab-pane active" id="mainClockWidget">
           <div class="clock-ring-container">
             <svg class="progress-ring" viewBox="0 0 280 280">
               <defs>
@@ -208,13 +209,9 @@
             </div>
           </div>
         </section>
-      </div>
-
-      <!-- RIGHT COLUMN -->
-      <div class="center-column" style="grid-column: span 1; display: flex; flex-direction: column; gap: 1.5rem;">
-        <!-- Stopwatch Widget -->
-        <section class="widget" id="stopwatchWidget">
-          <div class="widget-title">
+      <!-- Stopwatch Widget -->
+      <section class="widget tab-pane" id="stopwatchWidget">
+        <div class="widget-title">
             <h2>
               <svg viewBox="0 0 24 24">
                 <path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,6H12.5V12L17.2,14.8L16.4,16L11,12.7V6Z" />
@@ -256,9 +253,9 @@
           </div>
         </section>
 
-        <!-- Countdown Timer Widget -->
-        <section class="widget" id="timerWidget">
-          <div class="widget-title">
+      <!-- Countdown Timer Widget -->
+      <section class="widget tab-pane" id="timerWidget">
+        <div class="widget-title">
             <h2>
               <svg viewBox="0 0 24 24">
                 <path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,6H12.5V12L17.2,14.8L16.4,16L11,12.7V6Z" />
@@ -311,8 +308,6 @@
             </div>
           </div>
         </section>
-      </div>
-
     </main>
 
     <!-- Footer Content -->
