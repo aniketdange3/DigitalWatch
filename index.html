@@ -1,337 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AETHER - Modern Digital Dashboard Watch</title>
-  <meta name="description" content="A feature-rich, customizable digital watch with multiple alarms, stopwatch lap tracking, preset timers, and global world clocks.">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+    <title>CHRONOS - Digital Precision</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
-<body data-theme="light">
-  <!-- Ambient background glow blobs -->
-  <div class="ambient-glow-1"></div>
-  <div class="ambient-glow-2"></div>
+<body>
+    <!-- Atmospheric Background -->
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
 
-  <div class="container">
-    <!-- Header Area -->
-    <header>
-      <div class="logo">
-        <!-- SVG clock icon -->
-        <svg viewBox="0 0 24 24">
-          <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
-        </svg>
-        <h1>AETHER</h1>
-      </div>
-      
-      <div class="controls-group">
-        <!-- Theme Selection -->
-        <div class="theme-selector">
-          <div class="select-wrapper">
-            <select id="themeSelect" class="theme-select">
-              <option value="light">Light Mode</option>
-              <option value="dark">Dark Mode</option>
-            </select>
-            <!-- Dropdown arrow SVG -->
-            <svg class="select-icon" viewBox="0 0 24 24">
-              <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" />
-            </svg>
-          </div>
+    <!-- Top App Bar -->
+    <header class="header">
+        <div class="icon-group">
+            <span class="material-symbols-outlined text-surface-tint">menu</span>
         </div>
-
-        <!-- 12h/24h toggle slider -->
-        <label class="switch-label">
-          <span>24H</span>
-          <input type="checkbox" id="formatToggle" class="switch-input">
-          <span class="switch-slider"></span>
-        </label>
-
-        <!-- Sound toggle button -->
-        <button id="soundToggleBtn" class="icon-btn active" title="Toggle Sound Feedback">
-          <svg viewBox="0 0 24 24">
-            <path d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
-          </svg>
-        </button>
-      </div>
+        <h1 class="font-clock-display text-headline-md text-surface-tint">CHRONOS</h1>
+        <div class="icon-group">
+            <span class="material-symbols-outlined text-surface-tint">account_circle</span>
+        </div>
     </header>
 
-    <!-- Tab Navigation -->
-    <nav class="tab-navigation">
-      <button class="tab-btn active" data-tab-target="mainClockWidget">Clock</button>
-      <button class="tab-btn" data-tab-target="alarmsWidget">Alarms</button>
-      <button class="tab-btn" data-tab-target="stopwatchWidget">Stopwatch</button>
-      <button class="tab-btn" data-tab-target="timerWidget">Timer</button>
-      <button class="tab-btn" data-tab-target="worldClockWidget">World Clock</button>
-    </nav>
-
-    <!-- Main Dashboard Layout -->
-    <main class="tab-container">
-      
-      <!-- Alarms Widget -->
-      <section class="widget tab-pane" id="alarmsWidget">
-          <div class="widget-title">
-            <h2>
-              <svg viewBox="0 0 24 24">
-                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
-              </svg>
-              Alarms
-            </h2>
-            <button id="addAlarmToggleBtn" class="icon-btn" title="Add Alarm">
-              <svg viewBox="0 0 24 24">
-                <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
-              </svg>
-            </button>
-          </div>
-
-          <!-- Add Alarm Form -->
-          <div id="alarmForm" class="alarm-form" style="display: none;">
-            <div class="alarm-input-row">
-              <input type="time" id="alarmTime" class="alarm-time-picker" required>
-              <input type="text" id="alarmLabel" class="alarm-text-input" placeholder="Label (e.g. Wake up)">
-            </div>
-            
-            <div class="days-picker">
-              <label class="day-bubble-label" title="Monday">
-                <input type="checkbox" value="1" class="day-bubble-input">
-                <span class="day-bubble-span">M</span>
-              </label>
-              <label class="day-bubble-label" title="Tuesday">
-                <input type="checkbox" value="2" class="day-bubble-input">
-                <span class="day-bubble-span">T</span>
-              </label>
-              <label class="day-bubble-label" title="Wednesday">
-                <input type="checkbox" value="3" class="day-bubble-input">
-                <span class="day-bubble-span">W</span>
-              </label>
-              <label class="day-bubble-label" title="Thursday">
-                <input type="checkbox" value="4" class="day-bubble-input">
-                <span class="day-bubble-span">T</span>
-              </label>
-              <label class="day-bubble-label" title="Friday">
-                <input type="checkbox" value="5" class="day-bubble-input">
-                <span class="day-bubble-span">F</span>
-              </label>
-              <label class="day-bubble-label" title="Saturday">
-                <input type="checkbox" value="6" class="day-bubble-input">
-                <span class="day-bubble-span">S</span>
-              </label>
-              <label class="day-bubble-label" title="Sunday">
-                <input type="checkbox" value="0" class="day-bubble-input">
-                <span class="day-bubble-span">S</span>
-              </label>
-            </div>
-            
-            <div class="btn-row">
-              <button id="saveAlarmBtn" class="btn btn-primary">Save</button>
-              <button id="cancelAlarmBtn" class="btn btn-secondary">Cancel</button>
-            </div>
-          </div>
-
-          <!-- Alarms List -->
-          <div id="alarmList" class="alarm-list-container">
-            <!-- Populated via JS -->
-          </div>
-        </section>
-
-      <!-- World Clock Widget -->
-      <section class="widget tab-pane" id="worldClockWidget">
-        <div class="widget-title">
-            <h2>
-              <svg viewBox="0 0 24 24">
-                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
-              </svg>
-              World Clock
-            </h2>
-          </div>
-
-          <div class="world-clock-container">
-            <div id="worldClocksList" class="world-clocks-list">
-              <!-- Dynamic entries go here -->
-            </div>
-            
-            <form id="worldClockForm" class="world-clock-add-form">
-              <select id="timezoneSelect" class="world-clock-select">
-                <option value="" disabled selected>Add City...</option>
-                <option value="America/New_York">New York (EST/EDT)</option>
-                <option value="Europe/London">London (GMT/BST)</option>
-                <option value="Europe/Paris">Paris (CET/CEST)</option>
-                <option value="Asia/Tokyo">Tokyo (JST)</option>
-                <option value="Asia/Kolkata">New Delhi (IST)</option>
-                <option value="Australia/Sydney">Sydney (AEST/AEDT)</option>
-                <option value="Asia/Singapore">Singapore (SGT)</option>
-                <option value="America/Los_Angeles">Los Angeles (PST/PDT)</option>
-                <option value="America/Chicago">Chicago (CST/CDT)</option>
-                <option value="Asia/Dubai">Dubai (GST)</option>
-              </select>
-              <button type="submit" class="icon-btn" title="Add Timezone">
-                <svg viewBox="0 0 24 24">
-                  <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
-                </svg>
-              </button>
-            </form>
-          </div>
-        </section>
-      <!-- CENTER COLUMN: MAIN CLOCK -->
-      <section class="widget main-clock-widget tab-pane active" id="mainClockWidget">
-          <div class="clock-ring-container">
-            <svg class="progress-ring" viewBox="0 0 280 280">
-              <defs>
-                <linearGradient id="clock-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="var(--accent-primary)" />
-                  <stop offset="100%" stop-color="var(--accent-secondary)" />
-                </linearGradient>
-              </defs>
-              <!-- Background circle meter -->
-              <circle stroke="rgba(255,255,255,0.02)" stroke-width="6" fill="transparent" r="130" cx="140" cy="140"/>
-              <!-- Active ticking progress circle -->
-              <circle id="secondsProgressRing" class="progress-ring-circle" stroke-width="8" stroke-linecap="round" fill="transparent" r="130" cx="140" cy="140"/>
-            </svg>
-            <div class="clock-face">
-              <div id="clockTime" class="digital-time">
-                <span id="hoursMinutes">12:00</span><span id="clockSeconds" class="seconds">00</span><span id="clockAmPm" class="ampm">PM</span>
-              </div>
-              <div id="clockDate" class="clock-date">Mon, June 22</div>
-              <div id="clockDay" class="clock-day">Week 26</div>
-            </div>
-          </div>
-
-          <div class="clock-indicators">
-            <div id="alarmIndicator" class="indicator" title="Alarms Scheduled">
-              <svg viewBox="0 0 24 24">
-                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
-              </svg>
-              <span>ALARM</span>
-            </div>
-            <div id="timerIndicator" class="indicator" title="Timer Active">
-              <svg viewBox="0 0 24 24">
-                <path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,6H12.5V12L17.2,14.8L16.4,16L11,12.7V6Z" />
-              </svg>
-              <span>TIMER</span>
-            </div>
-          </div>
-        </section>
-      <!-- Stopwatch Widget -->
-      <section class="widget tab-pane" id="stopwatchWidget">
-        <div class="widget-title">
-            <h2>
-              <svg viewBox="0 0 24 24">
-                <path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,6H12.5V12L17.2,14.8L16.4,16L11,12.7V6Z" />
-              </svg>
-              Stopwatch
-            </h2>
-          </div>
-
-          <div id="stopwatchDisplay" class="stopwatch-display">
-            00:00:00<span class="ms">.00</span>
-          </div>
-
-          <div class="btn-row">
-            <button id="stopwatchStartBtn" class="btn btn-primary">
-              <svg viewBox="0 0 24 24">
-                <path d="M8,5.14V19.14L19,12.14L8,5.14Z" />
-              </svg>
-              Start
-            </button>
-            <button id="stopwatchLapBtn" class="btn btn-secondary" disabled>
-              <svg viewBox="0 0 24 24">
-                <path d="M19,13H5V11H19V13Z" />
-              </svg>
-              Lap
-            </button>
-            <button id="stopwatchResetBtn" class="btn btn-secondary" disabled>
-              <svg viewBox="0 0 24 24">
-                <path d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z" />
-              </svg>
-              Reset
-            </button>
-          </div>
-
-          <!-- Laps -->
-          <div id="lapsContainer" class="laps-container" style="display: none;">
-            <ul id="lapsList" class="laps-list">
-              <!-- Lap records populated dynamically -->
-            </ul>
-          </div>
-        </section>
-
-      <!-- Countdown Timer Widget -->
-      <section class="widget tab-pane" id="timerWidget">
-        <div class="widget-title">
-            <h2>
-              <svg viewBox="0 0 24 24">
-                <path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,6H12.5V12L17.2,14.8L16.4,16L11,12.7V6Z" />
-              </svg>
-              Countdown
-            </h2>
-          </div>
-
-          <div class="timer-radial-container">
-            <div class="timer-radial">
-              <svg class="progress-ring" viewBox="0 0 160 160">
-                <!-- Background circle -->
-                <circle stroke="rgba(255,255,255,0.02)" stroke-width="4" fill="transparent" r="70" cx="80" cy="80"/>
-                <!-- Ticking meter ring -->
-                <circle id="timerProgressRing" class="timer-ring-circle" stroke-width="5" stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"/>
-              </svg>
-              <div class="timer-display">
-                <!-- Inputs for custom timer setup -->
-                <div id="timerInputSetup" class="timer-setup">
-                  <input type="text" id="timerMin" class="timer-input" value="05" maxlength="2" placeholder="00">
-                  <span>:</span>
-                  <input type="text" id="timerSec" class="timer-input" value="00" maxlength="2" placeholder="00">
+    <main class="main-content">
+        <!-- VIEW: TIME -->
+        <div id="view-time" class="view-section active">
+            <!-- Large Clock Section -->
+            <section class="clock-section">
+                <div class="font-clock-display clock-time text-primary-fixed-dim clock-glow" id="digital-clock">
+                    00:00:00
                 </div>
-                <!-- Countdown ticking text -->
-                <div id="timerTimeText" class="timer-time-text" style="display: none;">05:00</div>
-              </div>
+                <div class="font-label-caps clock-date text-on-surface-variant uppercase" id="current-date">
+                    Monday, January 1
+                </div>
+            </section>
+            
+            <div class="grid-container">
+                <!-- Visual Decorative Card -->
+                <div class="col-span-2 glass-panel card-decorative">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <span class="text-label-caps text-primary">Focus Mode</span>
+                        <span class="text-xs text-on-surface-variant desc">Sync your biological rhythm with cosmic time.</span>
+                    </div>
+                    <div class="badge text-primary-fixed-dim">ACTIVE</div>
+                </div>
             </div>
+        </div>
 
-            <!-- Presets -->
-            <div class="presets-grid">
-              <button class="preset-btn" data-min="1">1 Min</button>
-              <button class="preset-btn" data-min="5">5 Min</button>
-              <button class="preset-btn" data-min="10">10 Min</button>
-              <button class="preset-btn" data-min="25" title="Pomodoro Focus session">25 Min</button>
+        <!-- VIEW: ALARMS -->
+        <div id="view-alarms" class="view-section hidden">
+            <div class="grid-container">
+                <!-- Next Alarm Card -->
+                <div class="col-span-2 glass-panel card card-alarm">
+                    <div class="flex-col">
+                        <span class="text-label-caps text-on-surface-variant">Next Alarm</span>
+                        <span class="text-headline-md text-primary time-value">07:30 AM</span>
+                    </div>
+                    <div class="icon-circle glass-panel">
+                        <span class="material-symbols-outlined text-surface-tint">alarm</span>
+                    </div>
+                </div>
+                
+                <div class="col-span-2 glass-panel card card-alarm">
+                    <div class="flex-col">
+                        <span class="text-label-caps text-on-surface-variant">Meeting</span>
+                        <span class="text-headline-md text-on-surface-variant time-value">14:00 PM</span>
+                    </div>
+                    <div class="icon-circle glass-panel">
+                        <span class="material-symbols-outlined text-on-surface-variant">alarm_off</span>
+                    </div>
+                </div>
             </div>
+        </div>
 
-            <div class="btn-row" style="width: 100%;">
-              <button id="timerStartBtn" class="btn btn-primary" style="flex: 1.5;">
-                <svg viewBox="0 0 24 24">
-                  <path d="M8,5.14V19.14L19,12.14L8,5.14Z" />
-                </svg>
-                Start
-              </button>
-              <button id="timerResetBtn" class="btn btn-secondary" style="flex: 1;" disabled>
-                <svg viewBox="0 0 24 24">
-                  <path d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z" />
-                </svg>
-                Reset
-              </button>
+        <!-- VIEW: WORLD -->
+        <div id="view-world" class="view-section hidden">
+            <div class="grid-container" id="world-clocks-container">
+                <!-- World Time Card (London) -->
+                <div class="glass-panel card card-world">
+                    <span class="text-label-caps text-on-surface-variant">London</span>
+                    <span class="text-headline-md text-on-surface" id="world-time-london">00:00</span>
+                    <span class="text-xs text-on-surface-variant">GMT</span>
+                </div>
+
+                <!-- World Time Card (Tokyo) -->
+                <div class="glass-panel card card-world">
+                    <span class="text-label-caps text-on-surface-variant">Tokyo</span>
+                    <span class="text-headline-md text-on-surface" id="world-time-tokyo">00:00</span>
+                    <span class="text-xs text-on-surface-variant">JST</span>
+                </div>
+                
+                <!-- World Time Card (New York) -->
+                <div class="glass-panel card card-world">
+                    <span class="text-label-caps text-on-surface-variant">New York</span>
+                    <span class="text-headline-md text-on-surface" id="world-time-ny">00:00</span>
+                    <span class="text-xs text-on-surface-variant">EST</span>
+                </div>
+                
+                <!-- World Time Card (Sydney) -->
+                <div class="glass-panel card card-world">
+                    <span class="text-label-caps text-on-surface-variant">Sydney</span>
+                    <span class="text-headline-md text-on-surface" id="world-time-sydney">00:00</span>
+                    <span class="text-xs text-on-surface-variant">AEST</span>
+                </div>
             </div>
-          </div>
-        </section>
+        </div>
+
+        <!-- VIEW: SETTINGS -->
+        <div id="view-settings" class="view-section hidden">
+            <div class="grid-container">
+                <div class="col-span-2 glass-panel card" style="flex-direction: column; gap: 16px;">
+                    <div class="flex-col">
+                        <span class="text-headline-md text-on-surface">General</span>
+                        <span class="text-xs text-on-surface-variant">Configure your watch preferences.</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px;">
+                        <span class="text-on-surface">24-Hour Format</span>
+                        <span class="material-symbols-outlined text-primary-fixed-dim">toggle_on</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px;">
+                        <span class="text-on-surface">Haptic Feedback</span>
+                        <span class="material-symbols-outlined text-primary-fixed-dim">toggle_on</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </main>
 
-    <!-- Footer Content -->
-    <footer>
-      AETHER WATCH &bull; DESIGNED WITH CORE GLASSMORPHISM &bull; SYNTHESIZED WEB AUDIO
-    </footer>
-  </div>
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <!-- Tab: Time -->
+        <button class="nav-btn active" data-target="view-time">
+            <span class="material-symbols-outlined">schedule</span>
+            <span class="text-label-caps">Time</span>
+        </button>
+        <!-- Tab: Alarms -->
+        <button class="nav-btn" data-target="view-alarms">
+            <span class="material-symbols-outlined">alarm</span>
+            <span class="text-label-caps">Alarms</span>
+        </button>
+        <!-- Tab: World -->
+        <button class="nav-btn" data-target="view-world">
+            <span class="material-symbols-outlined">public</span>
+            <span class="text-label-caps">World</span>
+        </button>
+        <!-- Tab: Settings -->
+        <button class="nav-btn" data-target="view-settings">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-label-caps">Settings</span>
+        </button>
+    </nav>
 
-  <!-- Active Alarm Modal Overlay -->
-  <div id="alarmOverlay" class="alarm-overlay">
-    <div class="alarm-overlay-content">
-      <svg class="alarm-overlay-bell" viewBox="0 0 24 24">
-        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
-      </svg>
-      <div id="alarmOverlayTitle" class="alarm-overlay-title">ALARM ACTIVE!</div>
-      <div id="alarmOverlayLabel" class="alarm-overlay-desc">Wake up!</div>
-      <div id="alarmOverlayTime" class="alarm-overlay-time">07:30 AM</div>
-      <div class="alarm-overlay-buttons">
-        <button id="alarmDismissBtn" class="btn btn-primary" style="padding: 1rem 2rem;">Dismiss</button>
-        <button id="alarmSnoozeBtn" class="btn btn-secondary" style="padding: 1rem 2rem;">Snooze (5m)</button>
-      </div>
-    </div>
-  </div>
+    <!-- Floating Action Button -->
+    <button class="fab neon-accent">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+    </button>
 
-  <script src="app.js"></script>
+    <!-- Custom JS -->
+    <script src="index.js"></script>
 </body>
 </html>
